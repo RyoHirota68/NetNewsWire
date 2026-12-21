@@ -30,7 +30,10 @@ jobs:
         run: |
           xcrun simctl boot "iPhone 17" || true
           xcrun simctl list devices booted
+      - name: Generate Secrets Sources (as the project's CI does)
+        run: PROJECT_DIR="$GITHUB_WORKSPACE" ./buildscripts/updateSecrets.sh
       - name: xcmutate init
+        continue-on-error: true
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/extra"
@@ -42,15 +45,21 @@ jobs:
             $FILES 2>&1 | tee "$RUNNER_TEMP/extra/init.log"
           echo "init took ${SECONDS}s exit ${PIPESTATUS[0]}" | tee -a "$RUNNER_TEMP/extra/init.log"
           cp xcmutate.yml "$RUNNER_TEMP/extra/" && cat xcmutate.yml
-      - name: xcmutate run (the action, profile nightly)
+      - name: xcmutate run (the action)
         id: run
         uses: RyoHirota68/xcmutate@v0.21.0
         with:
           project: NetNewsWire.xcodeproj
           scheme: NetNewsWire-iOS
           destination: platform=iOS Simulator,name=iPhone 17
-          profile: nightly
           since: none
+          select-tests: reach
+          args: |
+            --build-arg=-xcconfig
+            --build-arg=.github/ios-ci-no-signing.xcconfig
+            --build-arg=OTHER_SWIFT_FLAGS=$(inherited) -DDEBUG -DSKIP_APP_GROUP_ACCESS
+            --prepare
+            PROJECT_DIR="$PWD" ./buildscripts/updateSecrets.sh
           files: ${{ env.FILES }}
           time-limit: 90m
           artifact-name: xcmutate-reports
