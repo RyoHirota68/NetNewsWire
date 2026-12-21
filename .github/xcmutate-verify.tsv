@@ -1,0 +1,7 @@
+Survived	iOS/MainTimeline/Cell/MultilineUILabelSizer.swift::MultilineUILabelSizer.emptyCache()::empty-body::a0a830070bf98a8d
+Survived	iOS/MainTimeline/Cell/MultilineUILabelSizer.swift::extension MultilineUILabelSizer.height(for:width:)::equality-flip::60e118b78ccbd7ae
+Survived	iOS/AppDefaults+iOS.swift::extension AppDefaults.feedsHidingReadArticles.get::return-value::d8d65a635174e93d
+Survived	iOS/ArticleActivityItemSource.swift::ArticleActivityItemSource.activityViewController(_:subjectForActivityType:)::return-value::381d35d6d7f77572
+Killed	iOS/TitleActivityItemSource.swift::TitleActivityItemSource.activityViewController(_:itemForActivityType:)::return-value::88d11a12f3bcbcc0
+Killed	iOS/MainTimeline/Cell/MultilineUILabelSizer.swift::extension MultilineUILabelSizer.height(for:width:)::return-value::6312b1c2d5077a38
+Killed	iOS/AppDefaults+iOS.swift::extension AppDefaults.migrate(from:to:keys:)::side-effect-removal::8a3c3d49daf71c49
