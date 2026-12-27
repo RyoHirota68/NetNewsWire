@@ -1,0 +1,133 @@
+name: xcmutate operator measurement (489)
+# Runs xcmutate 0.22.0 with its default operators on production diffs of this app, one job per diff, for
+# RyoHirota68/xcmutate#489. The app is checked out at each diff's head; nothing here changes the default branch.
+on:
+  push:
+    branches: [xcmutate-489]
+permissions:
+  contents: read
+jobs:
+  measure:
+    if: github.repository == 'RyoHirota68/NetNewsWire'
+    runs-on: macos-26
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - id: "netn-b303142613"
+            purpose: "selection"
+            unit: "app"
+            base: "d1d3ba21d58b79ad9b49302fe057d41895dc4f9f"
+            head: "b30314261346db12ff2102ef94c9ba3fcf1a8872"
+            args: "--project NetNewsWire.xcodeproj --scheme NetNewsWire-iOS --test-plan NetNewsWire-iOS --destination \"id=$UDID\" --build-arg=-xcconfig --build-arg=.github/ios-ci-no-signing.xcconfig '--build-arg=OTHER_SWIFT_FLAGS=$(inherited) -DDEBUG -DSKIP_APP_GROUP_ACCESS' --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: ""
+          - id: "netn-d1d3ba21d5"
+            purpose: "selection"
+            unit: "app"
+            base: "9eea00600a04772131578a752e8bd55d7aa41353"
+            head: "d1d3ba21d58b79ad9b49302fe057d41895dc4f9f"
+            args: "--project NetNewsWire.xcodeproj --scheme NetNewsWire-iOS --test-plan NetNewsWire-iOS --destination \"id=$UDID\" --build-arg=-xcconfig --build-arg=.github/ios-ci-no-signing.xcconfig '--build-arg=OTHER_SWIFT_FLAGS=$(inherited) -DDEBUG -DSKIP_APP_GROUP_ACCESS' --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: ""
+          - id: "netn-9eea00600a"
+            purpose: "validation"
+            unit: "Account"
+            base: "f3c8eb1271d3662b4a3a281ed219fd8efefe68ed"
+            head: "9eea00600a04772131578a752e8bd55d7aa41353"
+            args: "--package Modules/Account --runner swiftpm --skip-testing AccountTests/AccountFeedbinFolderContentsSyncTest --skip-testing AccountTests/AccountFeedbinFolderSyncTest --skip-testing AccountTests/AccountFeedbinSyncTest --skip-testing AccountTests/AccountMinifluxFolderSyncTest --skip-testing AccountTests/FeedbinFeedNameTests --skip-testing AccountTests/FeedbinStatusSendTests --skip-testing AccountTests/FeedlyReauthorizationTests --skip-testing AccountTests/IsolatedWebserviceResponsesTraitTests --skip-testing AccountTests/MinifluxEntryIDPagingTests --skip-testing AccountTests/MinifluxStarredFallbackTests --skip-testing AccountTests/MinifluxSyncRegressionTests --skip-testing AccountTests/MinifluxVersionFallbackTests --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: "network suites: AccountFeedbinFolderContentsSyncTest AccountFeedbinFolderSyncTest AccountFeedbinSyncTest AccountMinifluxFolderSyncTest FeedbinFeedNameTests FeedbinStatusSendTests FeedlyReauthorizationTests IsolatedWebserviceResponsesTraitTests MinifluxEntryIDPagingTests MinifluxStarredFallbackTests MinifluxSyncRegressionTests MinifluxVersionFallbackTests"
+          - id: "netn-f3c8eb1271"
+            purpose: "selection"
+            unit: "Account"
+            base: "cee20f7b66a096f883205d7a2f69f6858d67ecda"
+            head: "f3c8eb1271d3662b4a3a281ed219fd8efefe68ed"
+            args: "--package Modules/Account --runner swiftpm --skip-testing AccountTests/AccountFeedbinFolderContentsSyncTest --skip-testing AccountTests/AccountFeedbinFolderSyncTest --skip-testing AccountTests/AccountFeedbinSyncTest --skip-testing AccountTests/AccountMinifluxFolderSyncTest --skip-testing AccountTests/FeedbinFeedNameTests --skip-testing AccountTests/FeedbinStatusSendTests --skip-testing AccountTests/FeedlyReauthorizationTests --skip-testing AccountTests/IsolatedWebserviceResponsesTraitTests --skip-testing AccountTests/MinifluxEntryIDPagingTests --skip-testing AccountTests/MinifluxStarredFallbackTests --skip-testing AccountTests/MinifluxSyncRegressionTests --skip-testing AccountTests/MinifluxVersionFallbackTests --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: "network suites: AccountFeedbinFolderContentsSyncTest AccountFeedbinFolderSyncTest AccountFeedbinSyncTest AccountMinifluxFolderSyncTest FeedbinFeedNameTests FeedbinStatusSendTests FeedlyReauthorizationTests IsolatedWebserviceResponsesTraitTests MinifluxEntryIDPagingTests MinifluxStarredFallbackTests MinifluxSyncRegressionTests MinifluxVersionFallbackTests"
+          - id: "netn-90c4de2c68"
+            purpose: "selection"
+            unit: "app"
+            base: "3d0ba11fd06b802152fb217ea476bea7c8107ea0"
+            head: "90c4de2c682332600b18c8b28a8479d9637ca69e"
+            args: "--project NetNewsWire.xcodeproj --scheme NetNewsWire-iOS --test-plan NetNewsWire-iOS --destination \"id=$UDID\" --build-arg=-xcconfig --build-arg=.github/ios-ci-no-signing.xcconfig '--build-arg=OTHER_SWIFT_FLAGS=$(inherited) -DDEBUG -DSKIP_APP_GROUP_ACCESS' --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: ""
+          - id: "netn-3d0ba11fd0"
+            purpose: "validation"
+            unit: "app"
+            base: "ed44ac567183c44a19def6f17828aa47ef85d3ec"
+            head: "3d0ba11fd06b802152fb217ea476bea7c8107ea0"
+            args: "--project NetNewsWire.xcodeproj --scheme NetNewsWire-iOS --test-plan NetNewsWire-iOS --destination \"id=$UDID\" --build-arg=-xcconfig --build-arg=.github/ios-ci-no-signing.xcconfig '--build-arg=OTHER_SWIFT_FLAGS=$(inherited) -DDEBUG -DSKIP_APP_GROUP_ACCESS' --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: ""
+          - id: "netn-44d630a347"
+            purpose: "selection"
+            unit: "app"
+            base: "52299f5e4a13206a94ba4ef846e805716af41a13"
+            head: "44d630a3470a8bf00110a1edaf2dcf1d3da0a103"
+            args: "--project NetNewsWire.xcodeproj --scheme NetNewsWire-iOS --test-plan NetNewsWire-iOS --destination \"id=$UDID\" --build-arg=-xcconfig --build-arg=.github/ios-ci-no-signing.xcconfig '--build-arg=OTHER_SWIFT_FLAGS=$(inherited) -DDEBUG -DSKIP_APP_GROUP_ACCESS' --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: ""
+          - id: "netn-52299f5e4a"
+            purpose: "selection"
+            unit: "app"
+            base: "c24454f2a4424905953de25ab5e74fc3e92de669"
+            head: "52299f5e4a13206a94ba4ef846e805716af41a13"
+            args: "--project NetNewsWire.xcodeproj --scheme NetNewsWire-iOS --test-plan NetNewsWire-iOS --destination \"id=$UDID\" --build-arg=-xcconfig --build-arg=.github/ios-ci-no-signing.xcconfig '--build-arg=OTHER_SWIFT_FLAGS=$(inherited) -DDEBUG -DSKIP_APP_GROUP_ACCESS' --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: ""
+          - id: "netn-74b2a322cf"
+            purpose: "validation"
+            unit: "Account"
+            base: "211162614f9110d054e24f06932907bdae9e16cb"
+            head: "74b2a322cf7793e0cf123e712e7a62131b01e5be"
+            args: "--package Modules/Account --runner swiftpm --skip-testing AccountTests/AccountFeedbinFolderContentsSyncTest --skip-testing AccountTests/AccountFeedbinFolderSyncTest --skip-testing AccountTests/AccountFeedbinSyncTest --skip-testing AccountTests/AccountMinifluxFolderSyncTest --skip-testing AccountTests/FeedbinFeedNameTests --skip-testing AccountTests/FeedbinStatusSendTests --skip-testing AccountTests/FeedlyReauthorizationTests --skip-testing AccountTests/IsolatedWebserviceResponsesTraitTests --skip-testing AccountTests/MinifluxEntryIDPagingTests --skip-testing AccountTests/MinifluxStarredFallbackTests --skip-testing AccountTests/MinifluxSyncRegressionTests --skip-testing AccountTests/MinifluxVersionFallbackTests --prepare 'PROJECT_DIR=\"$PWD\" ./buildscripts/updateSecrets.sh'"
+            exclusions: "network suites: AccountFeedbinFolderContentsSyncTest AccountFeedbinFolderSyncTest AccountFeedbinSyncTest AccountMinifluxFolderSyncTest FeedbinFeedNameTests FeedbinStatusSendTests FeedlyReauthorizationTests IsolatedWebserviceResponsesTraitTests MinifluxEntryIDPagingTests MinifluxStarredFallbackTests MinifluxSyncRegressionTests MinifluxVersionFallbackTests"
+    defaults:
+      run:
+        shell: bash
+    env:
+      XCMUTATE_VERSION: "0.22.0"
+      XCODE_VERSION: "26.6"
+      SETTINGS: "--select-tests reach --time-limit 320m"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.head }}
+          fetch-depth: 2
+          submodules: recursive
+          persist-credentials: false
+      - name: Select Xcode and install xcmutate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_$XCODE_VERSION.app/Contents/Developer"
+          gh release download "v$XCMUTATE_VERSION" -R RyoHirota68/xcmutate -p '*macos-universal.tar.gz' -D "$RUNNER_TEMP"
+          tar xzf "$RUNNER_TEMP/xcmutate-$XCMUTATE_VERSION-macos-universal.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcmutate-$XCMUTATE_VERSION-macos-universal" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/out"
+          test "$(git rev-parse HEAD^1)" = "${{ matrix.base }}"
+      - name: Create a simulator
+        run: |
+          runtime=$(xcrun simctl list runtimes -j | /usr/bin/python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"]]; print(r[-1]["identifier"])')
+          udid=$(xcrun simctl create xcmutate-489 "iPhone 17" "$runtime")
+          xcrun simctl boot "$udid"
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          { echo "runner: $ImageOS $ImageVersion, $(sysctl -n hw.ncpu) cores"; xcodebuild -version; echo "runtime: $runtime"; xcmutate --version; } | tee "$RUNNER_TEMP/out/env.txt"
+      - name: Run xcmutate on the diff
+        env:
+          ARGS: ${{ matrix.args }}
+        run: |
+          PROJECT_DIR="$PWD" ./buildscripts/updateSecrets.sh
+          start=$(date +%s)
+          set +e
+          eval "xcmutate run --since ${{ matrix.base }} $SETTINGS --work-dir $RUNNER_TEMP/work --report json:$RUNNER_TEMP/out/report.json --report markdown:$RUNNER_TEMP/out/report.md $ARGS" > "$RUNNER_TEMP/out/run.log" 2>&1
+          status=$?
+          set -e
+          echo "exit $status after $(( $(date +%s) - start )) s" | tee "$RUNNER_TEMP/out/exit.txt"
+          tail -40 "$RUNNER_TEMP/out/run.log"
+          cp "$RUNNER_TEMP/work/journal/observations.jsonl" "$RUNNER_TEMP/out/journal.jsonl" || true
+          printf '%s\t' "${{ matrix.id }}" "NetNewsWire" "${{ matrix.head }}" "${{ matrix.purpose }}" "https://github.com/RyoHirota68/NetNewsWire.git" "${{ matrix.base }}" "${{ matrix.head }}" "$XCMUTATE_VERSION" "$SETTINGS $ARGS" > "$RUNNER_TEMP/out/run.tsv"
+          printf '%s\n' "${{ matrix.exclusions }}" >> "$RUNNER_TEMP/out/run.tsv"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ${{ matrix.id }}
+          path: ${{ runner.temp }}/out
+
